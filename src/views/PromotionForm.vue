@@ -118,8 +118,14 @@
               >
                 <el-checkbox :label="product.id">
                   <div class="product-info">
-                    <span class="product-name">{{ product.name }}</span>
-                    <span class="product-price">¥{{ product.price.toFixed(2) }}</span>
+                    <div class="product-name-section">
+                      <span class="product-name">{{ product.name }}</span>
+                      <span class="product-desc" v-if="product.description">{{ product.description }}</span>
+                    </div>
+                    <div class="product-price-section">
+                      <span class="product-price-label">原价</span>
+                      <span class="product-price">¥{{ product.price.toFixed(2) }}</span>
+                    </div>
                   </div>
                 </el-checkbox>
               </div>
@@ -526,22 +532,55 @@ export default {
 .product-info {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   width: 100%;
+  gap: 12px;
+}
+
+.product-name-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
 }
 
 .product-name {
-  font-weight: 500;
+  font-weight: 600;
   color: #303133;
-  max-width: 180px;
+  font-size: 14px;
+  line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.product-desc {
+  font-size: 12px;
+  color: #909399;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-price-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.product-price-label {
+  font-size: 11px;
+  color: #909399;
+}
+
 .product-price {
   color: #f56c6c;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 16px;
 }
 
 .product-actions {

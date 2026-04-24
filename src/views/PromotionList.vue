@@ -20,7 +20,7 @@
             <div class="activity-name">
               <span>{{ scope.row.name }}</span>
               <el-tag
-                v-if="isHistorical(scope.row)"
+                v-if="scope.row.isHistorical"
                 type="info"
                 size="small"
                 effect="plain"
@@ -28,16 +28,24 @@
                 历史活动
               </el-tag>
               <el-tag
-                v-else-if="scope.row.isPublished"
+                v-else-if="scope.row.isPublished && scope.row.isActive"
                 type="success"
                 size="small"
                 effect="plain"
               >
-                已发布
+                进行中
+              </el-tag>
+              <el-tag
+                v-else-if="scope.row.isPublished && scope.row.isUpcoming"
+                type="warning"
+                size="small"
+                effect="plain"
+              >
+                待开始
               </el-tag>
               <el-tag
                 v-else
-                type="warning"
+                type="info"
                 size="small"
                 effect="plain"
               >
@@ -121,7 +129,7 @@
                 size="small"
                 text
                 @click="handleEdit(scope.row)"
-                :disabled="isHistorical(scope.row)"
+                :disabled="scope.row.isHistorical"
               >
                 编辑
               </el-button>
@@ -134,7 +142,7 @@
                 删除
               </el-button>
               <el-button
-                v-if="!scope.row.isPublished && !isHistorical(scope.row)"
+                v-if="!scope.row.isPublished && !scope.row.isHistorical"
                 type="success"
                 size="small"
                 text
@@ -168,14 +176,8 @@ export default {
     const products = computed(() => store.getters['products/allProducts'])
     const loading = computed(() => store.getters['promotions/promotionsLoading'])
 
-    const isHistorical = (promotion) => {
-      const now = new Date()
-      const endTime = new Date(promotion.endTime)
-      return endTime < now
-    }
-
     const getRowClassName = ({ row }) => {
-      if (isHistorical(row)) {
+      if (row.isHistorical) {
         return 'historical-row'
       }
       return ''
@@ -256,7 +258,6 @@ export default {
       promotions,
       products,
       loading,
-      isHistorical,
       getRowClassName,
       getProductNames,
       formatTime,

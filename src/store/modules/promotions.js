@@ -5,23 +5,69 @@ const state = {
   loading: false
 }
 
+const getNowTimestamp = () => {
+  return Date.now()
+}
+
+const isPromotionHistorical = (promotion) => {
+  const now = getNowTimestamp()
+  const endTime = new Date(promotion.endTime).getTime()
+  return endTime < now
+}
+
+const isPromotionActive = (promotion) => {
+  if (!promotion.isPublished) return false
+  const now = getNowTimestamp()
+  const startTime = new Date(promotion.startTime).getTime()
+  const endTime = new Date(promotion.endTime).getTime()
+  return startTime <= now && endTime >= now
+}
+
+const isPromotionUpcoming = (promotion) => {
+  if (promotion.isPublished) {
+    const now = getNowTimestamp()
+    const startTime = new Date(promotion.startTime).getTime()
+    return startTime > now
+  }
+  return false
+}
+
+const getPromotionStatus = (promotion) => {
+  if (isPromotionHistorical(promotion)) {
+    return 'historical'
+  }
+  if (isPromotionActive(promotion)) {
+    return 'active'
+  }
+  if (isPromotionUpcoming(promotion)) {
+    return 'upcoming'
+  }
+  return 'draft'
+}
+
 const getters = {
-  allPromotions: (state) => state.promotions,
+  allPromotions: (state) => {
+    return state.promotions.map(promotion => ({
+      ...promotion,
+      isHistorical: isPromotionHistorical(promotion),
+      isActive: isPromotionActive(promotion),
+      isUpcoming: isPromotionUpcoming(promotion),
+      status: getPromotionStatus(promotion)
+    }))
+  },
   promotionsLoading: (state) => state.loading,
   activePromotions: (state) => {
-    const now = new Date()
-    return state.promotions.filter(promo => {
-      const startTime = new Date(promo.startTime)
-      const endTime = new Date(promo.endTime)
-      return promo.isPublished && startTime <= now && endTime >= now
-    })
+    return state.promotions
+      .map(p => ({ ...p, isHistorical: isPromotionHistorical(p) }))
+      .filter(promo => isPromotionActive(promo))
   },
   historicalPromotions: (state) => {
-    const now = new Date()
-    return state.promotions.filter(promo => {
-      const endTime = new Date(promo.endTime)
-      return endTime < now
-    })
+    return state.promotions
+      .map(p => ({ ...p, isHistorical: isPromotionHistorical(p) }))
+      .filter(promo => isPromotionHistorical(promo))
+  },
+  isPromotionHistorical: () => (promotion) => {
+    return isPromotionHistorical(promotion)
   }
 }
 

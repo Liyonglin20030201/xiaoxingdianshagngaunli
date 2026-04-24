@@ -168,10 +168,12 @@ export default {
       if (!promotion) return product.price
 
       if (promotion.discountType === 'discount') {
-        return product.price * promotion.discountValue
+        const price = product.price * promotion.discountValue
+        return Math.max(0, price)
       } else {
         if (product.price >= promotion.fullAmount) {
-          return product.price - promotion.reduceAmount
+          const price = product.price - promotion.reduceAmount
+          return Math.max(0, price)
         }
         return product.price
       }
