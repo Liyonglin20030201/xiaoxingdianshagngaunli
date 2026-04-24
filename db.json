@@ -1,0 +1,114 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "苹果 iPhone 15 Pro",
+      "price": 7999,
+      "description": "最新款苹果手机，钛金属边框，A17 Pro芯片",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Apple%20iPhone%2015%20Pro%20smartphone%20product%20photo%20on%20white%20background&image_size=square"
+    },
+    {
+      "id": 2,
+      "name": "华为 Mate 60 Pro",
+      "price": 6999,
+      "description": "华为旗舰手机，麒麟芯片，卫星通话功能",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Huawei%20Mate%2060%20Pro%20smartphone%20product%20photo%20on%20white%20background&image_size=square"
+    },
+    {
+      "id": 3,
+      "name": "小米 14 Ultra",
+      "price": 5999,
+      "description": "小米旗舰手机，徕卡影像，骁龙8 Gen3处理器",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Xiaomi%2014%20Ultra%20smartphone%20product%20photo%20on%20white%20background&image_size=square"
+    },
+    {
+      "id": 4,
+      "name": "MacBook Pro 14寸",
+      "price": 14999,
+      "description": "苹果专业笔记本，M3 Pro芯片，18小时续航",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=MacBook%20Pro%2014%20inch%20laptop%20product%20photo%20on%20white%20background&image_size=square"
+    },
+    {
+      "id": 5,
+      "name": "联想 ThinkPad X1 Carbon",
+      "price": 9999,
+      "description": "联想商务笔记本，超轻薄设计，碳纤维机身",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Lenovo%20ThinkPad%20X1%20Carbon%20laptop%20product%20photo%20on%20white%20background&image_size=square"
+    },
+    {
+      "id": 6,
+      "name": "iPad Air",
+      "price": 4599,
+      "description": "苹果平板，M1芯片，10.9英寸显示屏",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=iPad%20Air%20tablet%20product%20photo%20on%20white%20background&image_size=square"
+    },
+    {
+      "id": 7,
+      "name": "AirPods Pro 2",
+      "price": 1899,
+      "description": "苹果无线降噪耳机，H2芯片，个性化空间音频",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=AirPods%20Pro%202%20wireless%20earbuds%20product%20photo%20on%20white%20background&image_size=square"
+    },
+    {
+      "id": 8,
+      "name": "索尼 WH-1000XM5",
+      "price": 2499,
+      "description": "索尼顶级降噪耳机，30小时续航，触控操作",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sony%20WH-1000XM5%20wireless%20headphones%20product%20photo%20on%20white%20background&image_size=square"
+    }
+  ],
+  "promotions": [
+    {
+      "id": 1,
+      "name": "双十一手机特惠",
+      "discountType": "discount",
+      "discountValue": 0.9,
+      "fullAmount": null,
+      "reduceAmount": null,
+      "applicableProductIds": [1, 2, 3],
+      "startTime": "2026-04-20T00:00:00.000Z",
+      "endTime": "2026-05-01T23:59:59.999Z",
+      "isPublished": true,
+      "createdAt": "2026-04-18T00:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "满5000减300",
+      "discountType": "fullReduction",
+      "discountValue": null,
+      "fullAmount": 5000,
+      "reduceAmount": 300,
+      "applicableProductIds": [4, 5],
+      "startTime": "2026-04-22T00:00:00.000Z",
+      "endTime": "2026-05-05T23:59:59.999Z",
+      "isPublished": true,
+      "createdAt": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "历史活动示例",
+      "discountType": "discount",
+      "discountValue": 0.85,
+      "fullAmount": null,
+      "reduceAmount": null,
+      "applicableProductIds": [6, 7],
+      "startTime": "2026-03-01T00:00:00.000Z",
+      "endTime": "2026-03-10T23:59:59.999Z",
+      "isPublished": true,
+      "createdAt": "2026-02-28T00:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "name": "未发布测试活动",
+      "discountType": "fullReduction",
+      "discountValue": null,
+      "fullAmount": 1000,
+      "reduceAmount": 100,
+      "applicableProductIds": [7, 8],
+      "startTime": "2026-05-10T00:00:00.000Z",
+      "endTime": "2026-05-20T23:59:59.999Z",
+      "isPublished": false,
+      "createdAt": "2026-04-22T00:00:00.000Z"
+    }
+  ]
+}
