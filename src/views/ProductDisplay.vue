@@ -156,66 +156,41 @@ export default {
     )
 
     const getProductPromotions = (product) => {
-      return activePromotions.value.filter(promo => 
+      const applicable = activePromotions.value.filter(promo => 
         promo.applicableProductIds.includes(product.id)
       )
+      applicable.sort((a, b) => (a.priority || 999) - (b.priority || 999))
+      return applicable
     }
 
-    const calculateSinglePromotionPrice = (product, promotion) => {
+    const applySinglePromotion = (currentPrice, promotion) => {
+      let newPrice = currentPrice
       if (promotion.discountType === 'discount') {
-        const price = product.price * promotion.discountValue
-        return Math.max(0, price)
+        newPrice = currentPrice * promotion.discountValue
       } else {
-        if (product.price >= promotion.fullAmount) {
-          const price = product.price - promotion.reduceAmount
-          return Math.max(0, price)
+        if (currentPrice >= promotion.fullAmount) {
+          newPrice = currentPrice - promotion.reduceAmount
         }
-        return product.price
       }
+      return Math.max(0, newPrice)
     }
 
     const getProductPromotion = (product) => {
       const applicablePromotions = getProductPromotions(product)
-      
-      if (applicablePromotions.length === 0) return null
-      
-      if (applicablePromotions.length === 1) {
-        return applicablePromotions[0]
-      }
-      
-      const hasBestOnlyPromotions = applicablePromotions.some(p => p.stackingType === 'bestOnly')
-      
-      if (hasBestOnlyPromotions) {
-        const bestOnlyPromotions = applicablePromotions.filter(p => p.stackingType === 'bestOnly')
-        bestOnlyPromotions.sort((a, b) => {
-          const priceA = calculateSinglePromotionPrice(product, a)
-          const priceB = calculateSinglePromotionPrice(product, b)
-          return priceA - priceB
-        })
-        return bestOnlyPromotions[0]
-      }
-      
-      applicablePromotions.sort((a, b) => {
-        return a.priority - b.priority
-      })
-      
-      return applicablePromotions[0]
+      return applicablePromotions.length > 0 ? applicablePromotions[0] : null
     }
 
     const calculatePromotionPrice = (product) => {
-      const promotion = getProductPromotion(product)
-      if (!promotion) return product.price
-
-      if (promotion.discountType === 'discount') {
-        const price = product.price * promotion.discountValue
-        return Math.max(0, price)
-      } else {
-        if (product.price >= promotion.fullAmount) {
-          const price = product.price - promotion.reduceAmount
-          return Math.max(0, price)
-        }
-        return product.price
+      const promotions = getProductPromotions(product)
+      if (promotions.length === 0) return product.price
+      
+      let currentPrice = product.price
+      
+      for (const promotion of promotions) {
+        currentPrice = applySinglePromotion(currentPrice, promotion)
       }
+      
+      return currentPrice
     }
 
     const logImpressionsForProducts = () => {

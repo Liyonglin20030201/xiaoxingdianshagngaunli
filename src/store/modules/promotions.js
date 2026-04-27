@@ -48,21 +48,16 @@ const getPromotionStatusInfo = (promotion) => {
   let isUpcoming = false
   let isHistorical = false
   
-  if (status === PROMOTION_STATUSES.PUBLISHED) {
+  if (isTimeHistorical(promotion)) {
+    computedStatus = PROMOTION_STATUSES.HISTORICAL
+    isHistorical = true
+  } else if (status === PROMOTION_STATUSES.HISTORICAL) {
+    isHistorical = true
+  } else if (status === PROMOTION_STATUSES.PUBLISHED) {
     if (isTimeInRange(promotion)) {
       isActive = true
     } else if (isTimeUpcoming(promotion)) {
       isUpcoming = true
-    } else if (isTimeHistorical(promotion)) {
-      computedStatus = PROMOTION_STATUSES.HISTORICAL
-      isHistorical = true
-    }
-  } else if (status === PROMOTION_STATUSES.HISTORICAL) {
-    isHistorical = true
-  } else if (status === PROMOTION_STATUSES.DRAFT) {
-    if (isTimeHistorical(promotion)) {
-      computedStatus = PROMOTION_STATUSES.HISTORICAL
-      isHistorical = true
     }
   }
   
@@ -71,14 +66,14 @@ const getPromotionStatusInfo = (promotion) => {
     isActive,
     isUpcoming,
     isHistorical,
-    isTakenDown: status === PROMOTION_STATUSES.TAKEN_DOWN,
-    isDraft: status === PROMOTION_STATUSES.DRAFT && computedStatus === PROMOTION_STATUSES.DRAFT
+    isTakenDown: status === PROMOTION_STATUSES.TAKEN_DOWN && !isHistorical,
+    isDraft: status === PROMOTION_STATUSES.DRAFT && !isHistorical
   }
 }
 
 const getters = {
   allPromotions: (state) => {
-    return state.promotions
+    return [...state.promotions]
       .sort((a, b) => (a.priority || 999) - (b.priority || 999))
       .map(promotion => ({
         ...promotion,
@@ -227,19 +222,22 @@ const actions = {
     }
   },
   
-  async copyPromotion({ dispatch, state }, id) {
+  async copyPromotion({ dispatch, state, getters }, id) {
     try {
       const promotion = state.promotions.find(p => p.id === id)
-      if (promotion) {
-        const newPromotion = {
-          ...promotion,
-          id: undefined,
-          name: `${promotion.name} (副本)`,
-          status: PROMOTION_STATUSES.DRAFT,
-          createdAt: new Date().toISOString()
-        }
-        return await dispatch('createPromotion', newPromotion)
+      if (!promotion) {
+        throw new Error(`找不到ID为 ${id} 的活动`)
       }
+      
+      const newPromotion = {
+        ...promotion,
+        id: undefined,
+        name: `${promotion.name} (副本)`,
+        status: PROMOTION_STATUSES.DRAFT,
+        createdAt: new Date().toISOString()
+      }
+      const created = await dispatch('createPromotion', newPromotion)
+      return created
     } catch (error) {
       console.error('复制促销活动失败:', error)
       throw error

@@ -294,6 +294,166 @@
       "sessionId": "session_1777286812749_v7f3m6lxz",
       "timestamp": "2026-04-27T10:46:52.799Z",
       "id": 18
+    },
+    {
+      "promotionId": 1,
+      "productId": 1,
+      "eventType": "impression",
+      "sessionId": "session_1777288357698_k5bbvl6lr",
+      "timestamp": "2026-04-27T11:12:37.773Z",
+      "id": 19
+    },
+    {
+      "promotionId": 1,
+      "productId": 2,
+      "eventType": "impression",
+      "sessionId": "session_1777288357698_k5bbvl6lr",
+      "timestamp": "2026-04-27T11:12:37.774Z",
+      "id": 20
+    },
+    {
+      "promotionId": 1,
+      "productId": 3,
+      "eventType": "impression",
+      "sessionId": "session_1777288357698_k5bbvl6lr",
+      "timestamp": "2026-04-27T11:12:37.775Z",
+      "id": 21
+    },
+    {
+      "promotionId": 2,
+      "productId": 4,
+      "eventType": "impression",
+      "sessionId": "session_1777288357698_k5bbvl6lr",
+      "timestamp": "2026-04-27T11:12:37.776Z",
+      "id": 22
+    },
+    {
+      "promotionId": 2,
+      "productId": 5,
+      "eventType": "impression",
+      "sessionId": "session_1777288357698_k5bbvl6lr",
+      "timestamp": "2026-04-27T11:12:37.777Z",
+      "id": 23
+    },
+    {
+      "promotionId": 1,
+      "productId": 1,
+      "eventType": "impression",
+      "sessionId": "session_1777288386217_nqdj3kkb7",
+      "timestamp": "2026-04-27T11:13:06.314Z",
+      "id": 24
+    },
+    {
+      "promotionId": 1,
+      "productId": 2,
+      "eventType": "impression",
+      "sessionId": "session_1777288386217_nqdj3kkb7",
+      "timestamp": "2026-04-27T11:13:06.316Z",
+      "id": 25
+    },
+    {
+      "promotionId": 1,
+      "productId": 3,
+      "eventType": "impression",
+      "sessionId": "session_1777288386217_nqdj3kkb7",
+      "timestamp": "2026-04-27T11:13:06.318Z",
+      "id": 26
+    },
+    {
+      "promotionId": 2,
+      "productId": 4,
+      "eventType": "impression",
+      "sessionId": "session_1777288386217_nqdj3kkb7",
+      "timestamp": "2026-04-27T11:13:06.319Z",
+      "id": 27
+    },
+    {
+      "promotionId": 2,
+      "productId": 5,
+      "eventType": "impression",
+      "sessionId": "session_1777288386217_nqdj3kkb7",
+      "timestamp": "2026-04-27T11:13:06.320Z",
+      "id": 28
+    },
+    {
+      "promotionId": 1,
+      "productId": 1,
+      "eventType": "impression",
+      "sessionId": "session_1777288496085_yvybyhj3g",
+      "timestamp": "2026-04-27T11:14:56.170Z",
+      "id": 29
+    },
+    {
+      "promotionId": 1,
+      "productId": 2,
+      "eventType": "impression",
+      "sessionId": "session_1777288496085_yvybyhj3g",
+      "timestamp": "2026-04-27T11:14:56.171Z",
+      "id": 30
+    },
+    {
+      "promotionId": 1,
+      "productId": 3,
+      "eventType": "impression",
+      "sessionId": "session_1777288496085_yvybyhj3g",
+      "timestamp": "2026-04-27T11:14:56.171Z",
+      "id": 31
+    },
+    {
+      "promotionId": 2,
+      "productId": 4,
+      "eventType": "impression",
+      "sessionId": "session_1777288496085_yvybyhj3g",
+      "timestamp": "2026-04-27T11:14:56.172Z",
+      "id": 32
+    },
+    {
+      "promotionId": 2,
+      "productId": 5,
+      "eventType": "impression",
+      "sessionId": "session_1777288496085_yvybyhj3g",
+      "timestamp": "2026-04-27T11:14:56.172Z",
+      "id": 33
+    },
+    {
+      "promotionId": 1,
+      "productId": 1,
+      "eventType": "impression",
+      "sessionId": "session_1777288931150_ct4h1jx9s",
+      "timestamp": "2026-04-27T11:22:11.225Z",
+      "id": 34
+    },
+    {
+      "promotionId": 1,
+      "productId": 2,
+      "eventType": "impression",
+      "sessionId": "session_1777288931150_ct4h1jx9s",
+      "timestamp": "2026-04-27T11:22:11.227Z",
+      "id": 35
+    },
+    {
+      "promotionId": 1,
+      "productId": 3,
+      "eventType": "impression",
+      "sessionId": "session_1777288931150_ct4h1jx9s",
+      "timestamp": "2026-04-27T11:22:11.227Z",
+      "id": 36
+    },
+    {
+      "promotionId": 2,
+      "productId": 4,
+      "eventType": "impression",
+      "sessionId": "session_1777288931150_ct4h1jx9s",
+      "timestamp": "2026-04-27T11:22:11.228Z",
+      "id": 37
+    },
+    {
+      "promotionId": 2,
+      "productId": 5,
+      "eventType": "impression",
+      "sessionId": "session_1777288931150_ct4h1jx9s",
+      "timestamp": "2026-04-27T11:22:11.229Z",
+      "id": 38
     }
   ]
 }
