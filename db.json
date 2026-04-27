@@ -1,0 +1,299 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "苹果 iPhone 15 Pro",
+      "price": 7999,
+      "description": "最新款苹果手机，钛金属边框，A17 Pro芯片",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Apple%20iPhone%2015%20Pro%20smartphone%20product%20photo%20on%20white%20background&image_size=square"
+    },
+    {
+      "id": 2,
+      "name": "华为 Mate 60 Pro",
+      "price": 6999,
+      "description": "华为旗舰手机，麒麟芯片，卫星通话功能",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Huawei%20Mate%2060%20Pro%20smartphone%20product%20photo%20on%20white%20background&image_size=square"
+    },
+    {
+      "id": 3,
+      "name": "小米 14 Ultra",
+      "price": 5999,
+      "description": "小米旗舰手机，徕卡影像，骁龙8 Gen3处理器",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Xiaomi%2014%20Ultra%20smartphone%20product%20photo%20on%20white%20background&image_size=square"
+    },
+    {
+      "id": 4,
+      "name": "MacBook Pro 14寸",
+      "price": 14999,
+      "description": "苹果专业笔记本，M3 Pro芯片，18小时续航",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=MacBook%20Pro%2014%20inch%20laptop%20product%20photo%20on%20white%20background&image_size=square"
+    },
+    {
+      "id": 5,
+      "name": "联想 ThinkPad X1 Carbon",
+      "price": 9999,
+      "description": "联想商务笔记本，超轻薄设计，碳纤维机身",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Lenovo%20ThinkPad%20X1%20Carbon%20laptop%20product%20photo%20on%20white%20background&image_size=square"
+    },
+    {
+      "id": 6,
+      "name": "iPad Air",
+      "price": 4599,
+      "description": "苹果平板，M1芯片，10.9英寸显示屏",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=iPad%20Air%20tablet%20product%20photo%20on%20white%20background&image_size=square"
+    },
+    {
+      "id": 7,
+      "name": "AirPods Pro 2",
+      "price": 1899,
+      "description": "苹果无线降噪耳机，H2芯片，个性化空间音频",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=AirPods%20Pro%202%20wireless%20earbuds%20product%20photo%20on%20white%20background&image_size=square"
+    },
+    {
+      "id": 8,
+      "name": "索尼 WH-1000XM5",
+      "price": 2499,
+      "description": "索尼顶级降噪耳机，30小时续航，触控操作",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sony%20WH-1000XM5%20wireless%20headphones%20product%20photo%20on%20white%20background&image_size=square"
+    }
+  ],
+  "promotions": [
+    {
+      "id": 1,
+      "name": "双十一手机特惠",
+      "discountType": "discount",
+      "discountValue": 0.9,
+      "fullAmount": null,
+      "reduceAmount": null,
+      "applicableProductIds": [
+        1,
+        2,
+        3
+      ],
+      "startTime": "2026-04-20T00:00:00.000Z",
+      "endTime": "2026-05-01T23:59:59.999Z",
+      "status": "published",
+      "priority": 1,
+      "stackingType": "none",
+      "createdAt": "2026-04-18T00:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "满5000减300",
+      "discountType": "fullReduction",
+      "discountValue": null,
+      "fullAmount": 5000,
+      "reduceAmount": 300,
+      "applicableProductIds": [
+        4,
+        5
+      ],
+      "startTime": "2026-04-22T00:00:00.000Z",
+      "endTime": "2026-05-05T23:59:59.999Z",
+      "status": "published",
+      "priority": 2,
+      "stackingType": "bestOnly",
+      "createdAt": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "历史活动示例",
+      "discountType": "discount",
+      "discountValue": 0.85,
+      "fullAmount": null,
+      "reduceAmount": null,
+      "applicableProductIds": [
+        6,
+        7
+      ],
+      "startTime": "2026-03-01T00:00:00.000Z",
+      "endTime": "2026-03-10T23:59:59.999Z",
+      "status": "historical",
+      "priority": 3,
+      "stackingType": "none",
+      "createdAt": "2026-02-28T00:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "name": "未发布测试活动",
+      "discountType": "fullReduction",
+      "discountValue": null,
+      "fullAmount": 1000,
+      "reduceAmount": 100,
+      "applicableProductIds": [
+        7,
+        8
+      ],
+      "startTime": "2026-05-10T00:00:00.000Z",
+      "endTime": "2026-05-20T23:59:59.999Z",
+      "status": "draft",
+      "priority": 4,
+      "stackingType": "none",
+      "createdAt": "2026-04-22T00:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "name": "已下架活动示例",
+      "discountType": "discount",
+      "discountValue": 0.8,
+      "fullAmount": null,
+      "reduceAmount": null,
+      "applicableProductIds": [
+        1,
+        4
+      ],
+      "startTime": "2026-04-20T00:00:00.000Z",
+      "endTime": "2026-05-20T23:59:59.999Z",
+      "status": "takenDown",
+      "priority": 5,
+      "stackingType": "none",
+      "createdAt": "2026-04-19T00:00:00.000Z"
+    }
+  ],
+  "eventLogs": [
+    {
+      "id": 1,
+      "promotionId": 1,
+      "productId": 1,
+      "eventType": "impression",
+      "timestamp": "2026-04-24T08:30:00.000Z",
+      "sessionId": "session_001"
+    },
+    {
+      "id": 2,
+      "promotionId": 1,
+      "productId": 1,
+      "eventType": "click",
+      "timestamp": "2026-04-24T08:32:00.000Z",
+      "sessionId": "session_001"
+    },
+    {
+      "id": 3,
+      "promotionId": 1,
+      "productId": 2,
+      "eventType": "impression",
+      "timestamp": "2026-04-24T09:15:00.000Z",
+      "sessionId": "session_002"
+    },
+    {
+      "id": 4,
+      "promotionId": 2,
+      "productId": 4,
+      "eventType": "impression",
+      "timestamp": "2026-04-24T10:00:00.000Z",
+      "sessionId": "session_003"
+    },
+    {
+      "id": 5,
+      "promotionId": 2,
+      "productId": 4,
+      "eventType": "click",
+      "timestamp": "2026-04-24T10:05:00.000Z",
+      "sessionId": "session_003"
+    },
+    {
+      "id": 6,
+      "promotionId": 2,
+      "productId": 5,
+      "eventType": "impression",
+      "timestamp": "2026-04-24T14:20:00.000Z",
+      "sessionId": "session_004"
+    },
+    {
+      "id": 7,
+      "promotionId": 1,
+      "productId": 3,
+      "eventType": "impression",
+      "timestamp": "2026-04-24T15:45:00.000Z",
+      "sessionId": "session_005"
+    },
+    {
+      "id": 8,
+      "promotionId": 1,
+      "productId": 3,
+      "eventType": "click",
+      "timestamp": "2026-04-24T15:46:00.000Z",
+      "sessionId": "session_005"
+    },
+    {
+      "promotionId": 1,
+      "productId": 1,
+      "eventType": "impression",
+      "sessionId": "session_1777286625454_2tc5405yd",
+      "timestamp": "2026-04-27T10:43:45.597Z",
+      "id": 9
+    },
+    {
+      "promotionId": 1,
+      "productId": 2,
+      "eventType": "impression",
+      "sessionId": "session_1777286625454_2tc5405yd",
+      "timestamp": "2026-04-27T10:43:45.599Z",
+      "id": 10
+    },
+    {
+      "promotionId": 1,
+      "productId": 3,
+      "eventType": "impression",
+      "sessionId": "session_1777286625454_2tc5405yd",
+      "timestamp": "2026-04-27T10:43:45.600Z",
+      "id": 11
+    },
+    {
+      "promotionId": 2,
+      "productId": 4,
+      "eventType": "impression",
+      "sessionId": "session_1777286625454_2tc5405yd",
+      "timestamp": "2026-04-27T10:43:45.600Z",
+      "id": 12
+    },
+    {
+      "promotionId": 2,
+      "productId": 5,
+      "eventType": "impression",
+      "sessionId": "session_1777286625454_2tc5405yd",
+      "timestamp": "2026-04-27T10:43:45.601Z",
+      "id": 13
+    },
+    {
+      "promotionId": 1,
+      "productId": 1,
+      "eventType": "impression",
+      "sessionId": "session_1777286812749_v7f3m6lxz",
+      "timestamp": "2026-04-27T10:46:52.793Z",
+      "id": 14
+    },
+    {
+      "promotionId": 1,
+      "productId": 2,
+      "eventType": "impression",
+      "sessionId": "session_1777286812749_v7f3m6lxz",
+      "timestamp": "2026-04-27T10:46:52.796Z",
+      "id": 15
+    },
+    {
+      "promotionId": 1,
+      "productId": 3,
+      "eventType": "impression",
+      "sessionId": "session_1777286812749_v7f3m6lxz",
+      "timestamp": "2026-04-27T10:46:52.797Z",
+      "id": 16
+    },
+    {
+      "promotionId": 2,
+      "productId": 4,
+      "eventType": "impression",
+      "sessionId": "session_1777286812749_v7f3m6lxz",
+      "timestamp": "2026-04-27T10:46:52.798Z",
+      "id": 17
+    },
+    {
+      "promotionId": 2,
+      "productId": 5,
+      "eventType": "impression",
+      "sessionId": "session_1777286812749_v7f3m6lxz",
+      "timestamp": "2026-04-27T10:46:52.799Z",
+      "id": 18
+    }
+  ]
+}
