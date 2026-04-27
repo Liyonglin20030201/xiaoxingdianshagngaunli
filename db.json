@@ -65,10 +65,16 @@
       "discountValue": 0.9,
       "fullAmount": null,
       "reduceAmount": null,
-      "applicableProductIds": [1, 2, 3],
+      "applicableProductIds": [
+        1,
+        2,
+        3
+      ],
       "startTime": "2026-04-20T00:00:00.000Z",
       "endTime": "2026-05-01T23:59:59.999Z",
-      "isPublished": true,
+      "status": "published",
+      "priority": 1,
+      "stackingType": "none",
       "createdAt": "2026-04-18T00:00:00.000Z"
     },
     {
@@ -78,10 +84,15 @@
       "discountValue": null,
       "fullAmount": 5000,
       "reduceAmount": 300,
-      "applicableProductIds": [4, 5],
+      "applicableProductIds": [
+        4,
+        5
+      ],
       "startTime": "2026-04-22T00:00:00.000Z",
       "endTime": "2026-05-05T23:59:59.999Z",
-      "isPublished": true,
+      "status": "published",
+      "priority": 2,
+      "stackingType": "bestOnly",
       "createdAt": "2026-04-20T00:00:00.000Z"
     },
     {
@@ -91,10 +102,15 @@
       "discountValue": 0.85,
       "fullAmount": null,
       "reduceAmount": null,
-      "applicableProductIds": [6, 7],
+      "applicableProductIds": [
+        6,
+        7
+      ],
       "startTime": "2026-03-01T00:00:00.000Z",
       "endTime": "2026-03-10T23:59:59.999Z",
-      "isPublished": true,
+      "status": "historical",
+      "priority": 3,
+      "stackingType": "none",
       "createdAt": "2026-02-28T00:00:00.000Z"
     },
     {
@@ -104,11 +120,180 @@
       "discountValue": null,
       "fullAmount": 1000,
       "reduceAmount": 100,
-      "applicableProductIds": [7, 8],
+      "applicableProductIds": [
+        7,
+        8
+      ],
       "startTime": "2026-05-10T00:00:00.000Z",
       "endTime": "2026-05-20T23:59:59.999Z",
-      "isPublished": false,
+      "status": "draft",
+      "priority": 4,
+      "stackingType": "none",
       "createdAt": "2026-04-22T00:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "name": "已下架活动示例",
+      "discountType": "discount",
+      "discountValue": 0.8,
+      "fullAmount": null,
+      "reduceAmount": null,
+      "applicableProductIds": [
+        1,
+        4
+      ],
+      "startTime": "2026-04-20T00:00:00.000Z",
+      "endTime": "2026-05-20T23:59:59.999Z",
+      "status": "takenDown",
+      "priority": 5,
+      "stackingType": "none",
+      "createdAt": "2026-04-19T00:00:00.000Z"
+    }
+  ],
+  "eventLogs": [
+    {
+      "id": 1,
+      "promotionId": 1,
+      "productId": 1,
+      "eventType": "impression",
+      "timestamp": "2026-04-24T08:30:00.000Z",
+      "sessionId": "session_001"
+    },
+    {
+      "id": 2,
+      "promotionId": 1,
+      "productId": 1,
+      "eventType": "click",
+      "timestamp": "2026-04-24T08:32:00.000Z",
+      "sessionId": "session_001"
+    },
+    {
+      "id": 3,
+      "promotionId": 1,
+      "productId": 2,
+      "eventType": "impression",
+      "timestamp": "2026-04-24T09:15:00.000Z",
+      "sessionId": "session_002"
+    },
+    {
+      "id": 4,
+      "promotionId": 2,
+      "productId": 4,
+      "eventType": "impression",
+      "timestamp": "2026-04-24T10:00:00.000Z",
+      "sessionId": "session_003"
+    },
+    {
+      "id": 5,
+      "promotionId": 2,
+      "productId": 4,
+      "eventType": "click",
+      "timestamp": "2026-04-24T10:05:00.000Z",
+      "sessionId": "session_003"
+    },
+    {
+      "id": 6,
+      "promotionId": 2,
+      "productId": 5,
+      "eventType": "impression",
+      "timestamp": "2026-04-24T14:20:00.000Z",
+      "sessionId": "session_004"
+    },
+    {
+      "id": 7,
+      "promotionId": 1,
+      "productId": 3,
+      "eventType": "impression",
+      "timestamp": "2026-04-24T15:45:00.000Z",
+      "sessionId": "session_005"
+    },
+    {
+      "id": 8,
+      "promotionId": 1,
+      "productId": 3,
+      "eventType": "click",
+      "timestamp": "2026-04-24T15:46:00.000Z",
+      "sessionId": "session_005"
+    },
+    {
+      "promotionId": 1,
+      "productId": 1,
+      "eventType": "impression",
+      "sessionId": "session_1777286625454_2tc5405yd",
+      "timestamp": "2026-04-27T10:43:45.597Z",
+      "id": 9
+    },
+    {
+      "promotionId": 1,
+      "productId": 2,
+      "eventType": "impression",
+      "sessionId": "session_1777286625454_2tc5405yd",
+      "timestamp": "2026-04-27T10:43:45.599Z",
+      "id": 10
+    },
+    {
+      "promotionId": 1,
+      "productId": 3,
+      "eventType": "impression",
+      "sessionId": "session_1777286625454_2tc5405yd",
+      "timestamp": "2026-04-27T10:43:45.600Z",
+      "id": 11
+    },
+    {
+      "promotionId": 2,
+      "productId": 4,
+      "eventType": "impression",
+      "sessionId": "session_1777286625454_2tc5405yd",
+      "timestamp": "2026-04-27T10:43:45.600Z",
+      "id": 12
+    },
+    {
+      "promotionId": 2,
+      "productId": 5,
+      "eventType": "impression",
+      "sessionId": "session_1777286625454_2tc5405yd",
+      "timestamp": "2026-04-27T10:43:45.601Z",
+      "id": 13
+    },
+    {
+      "promotionId": 1,
+      "productId": 1,
+      "eventType": "impression",
+      "sessionId": "session_1777286812749_v7f3m6lxz",
+      "timestamp": "2026-04-27T10:46:52.793Z",
+      "id": 14
+    },
+    {
+      "promotionId": 1,
+      "productId": 2,
+      "eventType": "impression",
+      "sessionId": "session_1777286812749_v7f3m6lxz",
+      "timestamp": "2026-04-27T10:46:52.796Z",
+      "id": 15
+    },
+    {
+      "promotionId": 1,
+      "productId": 3,
+      "eventType": "impression",
+      "sessionId": "session_1777286812749_v7f3m6lxz",
+      "timestamp": "2026-04-27T10:46:52.797Z",
+      "id": 16
+    },
+    {
+      "promotionId": 2,
+      "productId": 4,
+      "eventType": "impression",
+      "sessionId": "session_1777286812749_v7f3m6lxz",
+      "timestamp": "2026-04-27T10:46:52.798Z",
+      "id": 17
+    },
+    {
+      "promotionId": 2,
+      "productId": 5,
+      "eventType": "impression",
+      "sessionId": "session_1777286812749_v7f3m6lxz",
+      "timestamp": "2026-04-27T10:46:52.799Z",
+      "id": 18
     }
   ]
 }

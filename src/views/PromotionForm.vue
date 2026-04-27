@@ -26,6 +26,29 @@
           />
         </el-form-item>
 
+        <el-form-item label="优先级" prop="priority">
+          <el-input-number
+            v-model="form.priority"
+            :min="1"
+            :max="999"
+            size="large"
+          />
+          <span class="form-tip">数字越小优先级越高，优先计算高优先级活动</span>
+        </el-form-item>
+
+        <el-form-item label="叠加规则" prop="stackingType">
+          <el-radio-group v-model="form.stackingType">
+            <el-radio value="none">
+              <span class="radio-label">不允许叠加</span>
+              <span class="radio-desc">商品只应用优先级最高的一个活动</span>
+            </el-radio>
+            <el-radio value="bestOnly">
+              <span class="radio-label">取最优</span>
+              <span class="radio-desc">从多个活动中选择优惠最大的一个应用</span>
+            </el-radio>
+          </el-radio-group>
+        </el-form-item>
+
         <el-form-item label="折扣类型" prop="discountType">
           <el-radio-group v-model="form.discountType">
             <el-radio value="discount">
@@ -216,13 +239,22 @@ export default {
       applicableProductIds: [],
       startTime: null,
       endTime: null,
-      isPublished: false
+      status: 'draft',
+      priority: 999,
+      stackingType: 'none'
     })
 
     const rules = {
       name: [
         { required: true, message: '请输入活动名称', trigger: 'blur' },
         { min: 2, max: 50, message: '活动名称长度在 2 到 50 个字符', trigger: 'blur' }
+      ],
+      priority: [
+        { required: true, message: '请设置优先级', trigger: 'change' },
+        { type: 'number', min: 1, max: 999, message: '优先级范围为 1-999', trigger: 'change' }
+      ],
+      stackingType: [
+        { required: true, message: '请选择叠加规则', trigger: 'change' }
       ],
       discountType: [
         { required: true, message: '请选择折扣类型', trigger: 'change' }
@@ -348,8 +380,9 @@ export default {
               applicableProductIds: form.applicableProductIds,
               startTime: form.startTime,
               endTime: form.endTime,
-              isPublished: form.isPublished,
-              createdAt: new Date().toISOString()
+              status: form.status,
+              priority: form.priority,
+              stackingType: form.stackingType
             }
 
             if (isEdit.value) {
@@ -388,7 +421,9 @@ export default {
             form.applicableProductIds = promotion.applicableProductIds
             form.startTime = promotion.startTime
             form.endTime = promotion.endTime
-            form.isPublished = promotion.isPublished
+            form.status = promotion.status || 'draft'
+            form.priority = promotion.priority || 999
+            form.stackingType = promotion.stackingType || 'none'
           }
         } catch (error) {
           console.error('加载活动数据失败:', error)
@@ -502,6 +537,12 @@ export default {
 .label-text {
   font-size: 16px;
   color: #606266;
+}
+
+.form-tip {
+  margin-left: 12px;
+  font-size: 12px;
+  color: #909399;
 }
 
 .product-checkboxes {

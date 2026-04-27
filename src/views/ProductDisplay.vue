@@ -10,7 +10,7 @@
 
     <div class="active-promotions" v-if="activePromotions.length > 0">
       <h3>
-        <el-icon><Fire /></el-icon>
+        <el-icon><Promotion /></el-icon>
         限时优惠
       </h3>
       <div class="promotion-cards">
@@ -41,6 +41,10 @@
               <el-icon><Timer /></el-icon>
               截止时间: {{ formatTime(promotion.endTime) }}
             </div>
+            <div class="promotion-meta">
+              <el-tag size="small" type="info">优先级: {{ promotion.priority }}</el-tag>
+              <el-tag size="small" type="warning">{{ promotion.stackingType === 'none' ? '不允许叠加' : '取最优' }}</el-tag>
+            </div>
           </div>
         </el-card>
       </div>
@@ -64,6 +68,9 @@
                     <span v-else>
                       满{{ getProductPromotion(product).fullAmount }}减{{ getProductPromotion(product).reduceAmount }}
                     </span>
+                  </el-tag>
+                  <el-tag v-if="getProductPromotions(product).length > 1" size="small" type="warning" effect="plain" class="multi-promo-tag">
+                    共{{ getProductPromotions(product).length }}个活动
                   </el-tag>
                 </div>
               </template>
@@ -101,7 +108,11 @@
               </div>
 
               <div class="product-actions">
-                <el-button type="primary" :disabled="!getProductPromotion(product)">
+                <el-button 
+                  type="primary" 
+                  :disabled="!getProductPromotion(product)"
+                  @click="handleProductClick(product)"
+                >
                   <el-icon v-if="getProductPromotion(product)"><ShoppingCart /></el-icon>
                   {{ getProductPromotion(product) ? '立即购买' : '暂未开售' }}
                 </el-button>
@@ -120,11 +131,10 @@
 </template>
 
 <script>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch, nextTick } from 'vue'
 import { useStore } from 'vuex'
 import { 
   Promotion, 
-  Fire, 
   Timer, 
   InfoFilled, 
   ShoppingCart 
@@ -132,9 +142,11 @@ import {
 
 export default {
   name: 'ProductDisplay',
-  components: { Promotion, Fire, Timer, InfoFilled, ShoppingCart },
+  components: { Promotion, Timer, InfoFilled, ShoppingCart },
   setup() {
     const store = useStore()
+    const sessionId = ref(`session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`)
+    const impressionLogged = ref(new Set())
 
     const products = computed(() => store.getters['products/allProducts'])
     const activePromotions = computed(() => store.getters['promotions/activePromotions'])
@@ -143,21 +155,48 @@ export default {
       store.getters['promotions/promotionsLoading']
     )
 
-    const getProductPromotion = (product) => {
-      const applicablePromotions = activePromotions.value.filter(promo => 
+    const getProductPromotions = (product) => {
+      return activePromotions.value.filter(promo => 
         promo.applicableProductIds.includes(product.id)
       )
+    }
+
+    const calculateSinglePromotionPrice = (product, promotion) => {
+      if (promotion.discountType === 'discount') {
+        const price = product.price * promotion.discountValue
+        return Math.max(0, price)
+      } else {
+        if (product.price >= promotion.fullAmount) {
+          const price = product.price - promotion.reduceAmount
+          return Math.max(0, price)
+        }
+        return product.price
+      }
+    }
+
+    const getProductPromotion = (product) => {
+      const applicablePromotions = getProductPromotions(product)
       
       if (applicablePromotions.length === 0) return null
       
+      if (applicablePromotions.length === 1) {
+        return applicablePromotions[0]
+      }
+      
+      const hasBestOnlyPromotions = applicablePromotions.some(p => p.stackingType === 'bestOnly')
+      
+      if (hasBestOnlyPromotions) {
+        const bestOnlyPromotions = applicablePromotions.filter(p => p.stackingType === 'bestOnly')
+        bestOnlyPromotions.sort((a, b) => {
+          const priceA = calculateSinglePromotionPrice(product, a)
+          const priceB = calculateSinglePromotionPrice(product, b)
+          return priceA - priceB
+        })
+        return bestOnlyPromotions[0]
+      }
+      
       applicablePromotions.sort((a, b) => {
-        const discountA = a.discountType === 'discount' 
-          ? a.discountValue 
-          : (a.fullAmount - a.reduceAmount) / a.fullAmount
-        const discountB = b.discountType === 'discount' 
-          ? b.discountValue 
-          : (b.fullAmount - b.reduceAmount) / b.fullAmount
-        return discountA - discountB
+        return a.priority - b.priority
       })
       
       return applicablePromotions[0]
@@ -179,6 +218,31 @@ export default {
       }
     }
 
+    const logImpressionsForProducts = () => {
+      products.value.forEach(product => {
+        const promotion = getProductPromotion(product)
+        if (promotion && !impressionLogged.value.has(`${product.id}_impression`)) {
+          impressionLogged.value.add(`${product.id}_impression`)
+          store.dispatch('eventLogs/logImpression', {
+            promotionId: promotion.id,
+            productId: product.id,
+            sessionId: sessionId.value
+          })
+        }
+      })
+    }
+
+    const handleProductClick = (product) => {
+      const promotion = getProductPromotion(product)
+      if (promotion) {
+        store.dispatch('eventLogs/logClick', {
+          promotionId: promotion.id,
+          productId: product.id,
+          sessionId: sessionId.value
+        })
+      }
+    }
+
     const formatTime = (time) => {
       const date = new Date(time)
       return date.toLocaleString('zh-CN', {
@@ -190,6 +254,14 @@ export default {
       })
     }
 
+    watch(loading, (newVal, oldVal) => {
+      if (oldVal === true && newVal === false) {
+        nextTick(() => {
+          logImpressionsForProducts()
+        })
+      }
+    })
+
     onMounted(() => {
       store.dispatch('products/fetchProducts')
       store.dispatch('promotions/fetchPromotions')
@@ -199,8 +271,10 @@ export default {
       products,
       activePromotions,
       loading,
+      getProductPromotions,
       getProductPromotion,
       calculatePromotionPrice,
+      handleProductClick,
       formatTime
     }
   }
@@ -312,7 +386,7 @@ export default {
   display: flex;
   align-items: baseline;
   gap: 4px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .big-number {
@@ -332,6 +406,12 @@ export default {
   gap: 6px;
   font-size: 12px;
   opacity: 0.8;
+  margin-bottom: 12px;
+}
+
+.promotion-meta {
+  display: flex;
+  gap: 8px;
 }
 
 .products-grid {
@@ -361,6 +441,13 @@ export default {
   top: 12px;
   left: 12px;
   z-index: 10;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.multi-promo-tag {
+  margin-left: 4px;
 }
 
 .product-image {
